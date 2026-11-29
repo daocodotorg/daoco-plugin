@@ -1,6 +1,6 @@
 ---
 name: daoco-brand-context
-description: Read and apply a personal or business brand's saved voice, audience, positioning, rules, and visual identity from Daoco, get the brief for one piece of work, save the person's standing rules, and export the brand. Use for brand questions, to ground the person's current work in their Daoco context, or to take the brand's files out of Daoco.
+description: Read and apply a personal or business brand's saved voice, audience, positioning, rules, and visual identity from Daoco, get the brief for one piece of work, read, add, and change the brand's documents, save the person's standing rules, and export the brand. Use for brand questions, to ground the person's current work in their Daoco context, to edit a brand document, or to take the brand's files out of Daoco.
 ---
 
 # Use brand context
@@ -22,7 +22,18 @@ For a personal brand, keep the person's stated expertise, point of view, audienc
 
 Answer the question rather than dumping every document. When the person asks how to write in their voice, pull the relevant traits from `get_brief` and show a short example, kept distinct from a saved rule. For a voice review, compare the text with the brief, point to specific phrases, and suggest a revision without changing supported claims. Distinguish saved facts from your suggestions; if a detail is missing, ask or name the gap. If documents conflict, prefer a clearly dated or designated current source, and ask when the choice matters.
 
-Reading and advising here does not need a paid Daoco run. To change the saved brand, delegate through `start_work` and report the result: Daoco proposes brand changes for review in Daoco, and a proposal is not a saved change.
+Reading and advising here does not need a paid Daoco run.
+
+## Change the brand's documents
+
+When the person asks for a specific change to a document, make it directly; these writes use no thread and no workspace tokens. For a broader rewrite of the brand (its voice, positioning, or several documents at once), delegate through `start_work` instead: Daoco proposes brand changes for review in Daoco, and a proposal is not a saved change.
+
+- `get_brand_document` with a `documentId` from `list_brand_documents`: the full stored text, its `version`, its `sections` with their ids, its `editLevel` and any `sectionEditLevels`, a `pendingSuggestion`, and `levelRequests`.
+- `update_brand_document` with that `version` as `baseVersion`, and either `content` (the whole new text) or `changes` by section (an id for a document Daoco keeps, a heading for one of the brand's own; each replaces, appends to, or removes a section). A part at **live** applies at once, a part at **ask** waits as a suggestion for a person to apply (`reviewUrl`), and a part at **locked** is not changed. Report `status` as it came back: `suggested` is not a saved change, and `stale` means the document changed since you read it, so read it again. Lines a person wrote stay. What's working (record it with `record_learning`) and the Visual identity cannot be changed here.
+- `create_brand_document` adds a document of the brand's own, such as a watchlist or a messaging guide, as Markdown. It is saved at once; later changes follow its level, `ask` unless the person's settings say otherwise.
+- `request_document_level` asks a person to change a document's or section's level when the person wants this app to edit it directly. Only a person decides it in Daoco; share the `reviewUrl`, and never change the text another way to get around a level.
+
+Change only what the person asked for, in their words where they gave them. These tools are refused while brand document tools are switched off for the app.
 
 ## Save the person's rules
 
