@@ -42,8 +42,10 @@ password, access token, or verification code into chat.
   as words, so workflows are asked for in plain words.
   - Brands: `list_brands`, `use_brand`, `create_brand`, `review_brand_setup`,
     `get_brand_context`, `get_brand_status`, `get_brief`, `get_brand_visuals`,
-    `list_brand_documents`, `search_brand`, `export_brand`, `pull_brand`*,
-    `push_brand`*.
+    `list_brand_documents`, `get_brand_document`, `create_brand_document`,
+    `update_brand_document`, `request_document_level`, `search_brand`,
+    `export_brand`, `pull_brand`*, `push_brand`*.
+  - Skills: `list_skills`, `create_skill`, `get_skill`*, `import_skill`*.
   - Work: `list_work`, `upload_file`, `start_work`, `run_workflow`*,
     `list_workflows`*, `continue_work`, `get_work_status`, `read_work`,
     `stop_work`, `get_output`, `list_updates`.
@@ -64,8 +66,9 @@ password, access token, or verification code into chat.
   results, and approvals.
 - `daoco-brand-setup`: create a brand, walk through its setup review, connect
   accounts, and offer the first work Daoco suggests.
-- `daoco-brand-context`: the brand, the brief for one piece of work, the
-  person's saved rules (`remember`, `forget`), and export.
+- `daoco-brand-context`: the brand, the brief for one piece of work, reading
+  and changing the brand's documents through their edit levels, the person's
+  saved rules (`remember`, `forget`), and export.
 - `daoco-content-and-creative`: brief content and media work, then revise it in
   the same thread.
 - `daoco-research-and-planning`: research, plans, post results, what to make
@@ -81,6 +84,9 @@ password, access token, or verification code into chat.
 - `daoco-agent-team`: several agents in one brand, such as a researcher, a
   writer, an editor per account, and a lead: one identity per agent, handoffs
   on the Agent board, idea claims, and learning from results.
+- `daoco-skills`: the brand's skills and workflows: list them, make one from
+  finished work or instructions, and move `SKILL.md` folders into or out of
+  Daoco under the brand's skill intake level.
 
 These skills use the same Daoco runtime for both personal and business brands.
 They adapt to the selected brand's context and the person's goal. Full
