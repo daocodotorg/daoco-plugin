@@ -48,14 +48,16 @@ password, access token, or verification code into chat.
     `archive_notebook`, `move_document_to_notebook`.
   - Starter kits: `list_kits`, `get_kit`, `install_kit`*, `uninstall_kit`*.
   - Saved content and events: `list_email_drafts`, `get_email_draft`,
+    `save_email_draft`, `preview_email`, `save_page_draft`, `preview_page`,
     `list_company_posts`, `list_share_pages`, `list_events`, `get_event`.
   - Skills: `list_skills`, `create_skill`, `get_skill`*, `import_skill`*.
   - Work: `list_work`, `upload_file`, `start_work`, `run_workflow`*,
     `list_workflows`*, `continue_work`, `get_work_status`, `read_work`,
     `stop_work`, `get_output`, `list_updates`.
   - Posting and results: `list_channels`, `get_connect_link`, `create_post`,
-    `update_post`, `schedule_post`, `get_post`, `cancel_post`, `delete_post`,
-    `get_results`.
+    `create_posts`, `preview_post`, `update_post`, `schedule_post`, `get_post`,
+    `cancel_post`, `delete_post`, `get_results`.
+  - Assets: `save_assets`, `inspect_asset`, `compare_creatives`.
   - Connected apps: `list_connections`, `find_assets`, `find_store_records`,
     `find_pages`, `get_site_report`, `list_apps`*, `call_app_tool`*,
     `get_app_call`*, `cancel_app_call`*.

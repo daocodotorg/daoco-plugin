@@ -1,6 +1,6 @@
 {
   "name": "daoco",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Plan campaigns, draft and schedule posts, and track results with Daoco. Use your brand’s voice, research, and connected accounts across your marketing work.",
   "author": {
     "name": "Daoco LLC",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Daoco",
     "shortDescription": "Your brand's marketing team",
-    "longDescription": "Daoco brings your brand’s voice, audience, visual identity, and past results into ChatGPT. Start a personal or business brand from a website, public profile, or description, or pick up work your team already started in Daoco.\n\nSee which posts beat your usual engagement, find questions where AI answers recommend competitors, and turn those findings into a content plan. Prioritize website fixes for goals like search clicks, subscriptions, or sales. Save sources in notebooks, review an event’s promotion plan, or ask Daoco to draft posts, newsletters, images, and videos. Follow progress and request revisions in the same thread.\n\nYou can schedule posts to connected accounts and set up recurring work. Marketing runs use workspace credits and can take several minutes. Publishing can happen immediately under your brand’s settings. When a decision is required, a person reviews it in Daoco or through their personal assistant. Connect accounts, install starter kits, and manage billing in Daoco.",
+    "longDescription": "Daoco brings your brand’s voice, audience, visual identity, and past results into ChatGPT. Start a personal or business brand from a website, public profile, or description, or pick up work your team already started in Daoco.\n\nSee which posts beat your usual engagement, find questions where AI answers recommend competitors, and turn those findings into a content plan. Prioritize website fixes for goals like search clicks, subscriptions, or sales. Save sources in notebooks, review an event’s promotion plan, or ask Daoco to draft posts, newsletters, images, and videos. Save an email or website page you wrote in ChatGPT as a Daoco draft, and check what’s scheduled this week. Follow progress and request revisions in the same thread.\n\nYou can schedule posts to connected accounts and set up recurring work. Marketing runs use workspace credits and can take several minutes. Publishing can happen immediately under your brand’s settings. When a decision is required, a person reviews it in Daoco or through their personal assistant. Connect accounts, install starter kits, and manage billing in Daoco.",
     "developerName": "Daoco LLC",
     "category": "Business & Operations",
     "capabilities": [

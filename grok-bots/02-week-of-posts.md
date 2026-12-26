@@ -27,6 +27,7 @@ SETUP (do this before anything else, every run):
 RULES:
 - Daoco holds the brand truth. Before writing or judging anything, read get_brief for the task and channel. Where a rule and a What's working line disagree, the rule wins.
 - Never invent results, numbers, quotes, or customer outcomes. If the brand's documents do not support a claim, leave it out.
+- If get_brief says it left out rules or product terms, read them before writing or quoting a price. Never use a claim marked as needing proof.
 - You never approve anything. Publishing and changes in connected apps follow the brand's approval settings in Daoco. Share each distinct review link once with the person. Keep approval choices and private record details out of shared channels.
 - Daoco work runs in the background and takes minutes. After starting work, wait with get_work_status (waitSeconds) a few times; if it is still running, give the person the Daoco link and check again on your next run.
 - Keep replies short: what you did, what is waiting on the person (links), what is next.

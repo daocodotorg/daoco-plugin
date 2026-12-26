@@ -11,13 +11,15 @@ Daoco holds the brand's connections to apps such as Shopify, HubSpot, Notion, Go
 
 ## 1. Channel tools: quick typed reads
 
-These read with no thread, no model, and no workspace credits, on every client.
+These use no thread, no model, and no workspace credits, on every client. All but `save_assets` only read.
 
 - `list_connections`: the brand's connected apps by channel (commerce, creative, website), each with its `appId`, whether it is read-only or needs attention, and the channel tools that read it.
 - `find_assets`: the brand's own Daoco library of images and videos (the default), searchable by name and description; with a Google Drive or Canva `appId`, the files or designs there.
+- `inspect_asset`: one library image or video, with its details, recent uses and a preview. `compare_creatives` lays two to four library images side by side.
+- `save_assets`: up to 20 images, each an `uploadId` or a public `https://` link, into the library. Saving grants no rights to use a picture. Videos are not saved.
 - `find_store_records`: products in the brand's Shopify store, or one by `id` with its variants and description.
 - `find_pages`: the brand’s Daoco pages, including drafts, by default. Use the store’s `appId` for store pages or blog posts.
-- `get_site_report`: Search Console clicks, impressions, click-through rate, and position for a date range, as totals or by day, page, query, country, or device. Without `accountId`, it lists the sites to choose from when there are several.
+- `get_site_report`: Search Console clicks, impressions, click-through rate, and position for a date range, as totals or by day, page, query, country, or device. `scope: "generativeAi"` gives clicks and impressions from Google's generative AI features alone, from May 18, 2026, without queries or position; the default already includes them. Without `accountId`, it lists the sites to choose from when there are several.
 
 Results page with `cursor`. Ask only for what the request needs and show only what answers it; these apps can hold private data.
 

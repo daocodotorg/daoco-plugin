@@ -18,6 +18,15 @@ When the person has the exact post text and only wants it saved or posted, use `
 - Use `list_share_pages` for design and report links, expiry, views and PDF downloads. Only `url` is public. Check status before sharing and keep private dashboard links private.
 - For event promotion, use `list_events` (upcoming by default, or `when: "past"`). Follow `nextCursor` even on an empty page. Read `get_event` with `eventId` for the agenda, timeline and omitted steps. Preserve local dates, time zone and all-day events. Flag missing registration or venue details. Check `planConfirmed` before describing a plan as confirmed. Only a person can confirm it in Daoco. A plan alone says nothing about what has shipped.
 
+## Save what this app wrote
+
+When this app has written the finished piece, save it as a draft instead of paying Daoco to write it again. These calls use no workspace credits and start no Daoco thread. Save only when the person asked for the draft in Daoco.
+
+- `save_email_draft` with `subject` and `body` (Markdown, or HTML with `format: "html"`) puts an email on the brand's Email page. `day` places it on the calendar and sends nothing; `audience` is a note and picks no list.
+- `save_page_draft` with `title`, a Markdown `body` and the right `pageType` puts a page in the brand's page library. Report `structureGaps` as suggestions, not errors.
+- Neither can send, publish, or change an existing draft; the person does that in Daoco. Pass a `clientRequestId`, because repeating a call without one saves a second draft.
+- `preview_email` and `preview_page` show the first screen of a saved draft at mobile or desktop width. They leave out external images, so do not call that a rendering fault.
+
 ## Ask Daoco to make it
 
 Send production through `start_work`, or through `run_workflow` when the person names one of Daoco's workflows or a Daoco read returned one. Where `run_workflow` is not listed, describe the same work in words; a typed `/command` is read as words there. Useful workflows, where offered:

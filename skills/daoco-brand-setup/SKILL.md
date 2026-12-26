@@ -20,7 +20,7 @@ Call `list_brands` first. Reuse a matching brand when that is the person’s int
 
 When the schema offers them, `create_brand` and `review_brand_setup` accept optional `websiteCategory` and `websiteGoal`. Use a stated site type and ongoing priority, such as a publication seeking subscribers or a store seeking sales. Traffic means organic visits and clicks means search clicks. Omit unknown preferences and continue setup without asking for a target. Keep the personal brand’s `goals` separate. For later changes, use [website preferences](../daoco-website-improvements/SKILL.md). A one-off campaign goal does not change the site’s ongoing priority.
 
-Tell the person before calling that the brand uses an assistant slot and counts toward the workspace's brand limit. A person who administers no workspace gets their own on the free Starter trial, with no card. If they administer several, the call returns their names and `workspaceId`s and creates nothing; ask which and call again with `workspaceId`. Use a `clientRequestId` so a retried call returns the same brand instead of creating a second one.
+Every plan allows unlimited brands. Do not ask the person to check a brand limit. The app uses one assistant slot per workspace and reuses it for every brand there. A person who administers no workspace gets their own on the free Starter trial, with no card. If they administer several, the call returns their names and `workspaceId`s and creates nothing; ask which and call again with `workspaceId`. Use a `clientRequestId` so a retried call returns the same brand instead of creating a second one.
 
 The new brand is selected for the app. Share the returned brand link.
 

@@ -9,8 +9,8 @@ Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selectio
 
 ## Read the brand
 
-- `get_brand_context`: who the brand is: identity, summary, voice and tone, audience, positioning, colors, and typography. Its `sections` and `task` arguments are deprecated; use the reads below.
-- `get_brief` with a `task` (the piece of work in a sentence) and optionally a `channel`: everything that applies to that work, in the order a writer weighs it. `rules` are the person's standing instructions and preferences, `voice` is the brand's learned voice, `whatsWorking` is what the brand's results show for that channel, and it adds the visual style, colors, logo, and matching passages. Where a rule and a What's working line disagree, the rule wins. Call it before writing anything for the brand.
+- `get_brand_context`: who the brand is: identity, summary, voice and tone, audience, positioning, colors, and typography. Use the reads below for more.
+- `get_brief` with a `task` (the piece of work in a sentence) and optionally a `channel`: everything that applies to that work, in the order a writer weighs it. `rules` are the person's standing instructions and preferences, `facts` are what the brand's documents settle (what it never says, required wording, claims that still need proof, products and prices, audience, what it can say), `voice` is the brand's learned voice, `whatsWorking` is what the brand's results show for that channel, and it adds the visual style, colors, logo, and matching passages. Where a rule and a What's working line disagree, the rule wins. Call it before writing anything for the brand. If the brief names rules it left out, read them before writing. If it names omitted product terms, read that document before quoting a price and include every condition. Never use a claim marked as needing proof. If prices disagree, ask the person.
 - `get_brand_visuals`: the full visual identity, including the Daoco Looks and their example images.
 - `list_brand_documents`: the brand's documents and shared files. `search_brand` finds passages in them or in brand images, and reads a document's full text by `documentId`.
 
