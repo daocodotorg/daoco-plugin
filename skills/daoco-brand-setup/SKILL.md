@@ -9,7 +9,7 @@ Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for sign-in, tool 
 
 ## Gather what Daoco needs
 
-Call `list_brands` first. If the person already has a brand that fits, select it with `use_brand` instead of creating a duplicate.
+Call `list_brands` first. Reuse a matching brand when that is the person’s intent. Only change the shared selection with `use_brand` for a named or confirmed brand.
 
 `create_brand` needs a `name` and a `type`, plus something to research: `website`, `profiles`, `about`, or `files`.
 
@@ -17,6 +17,8 @@ Call `list_brands` first. If the person already has a brand that fits, select it
 - `website` and `profiles` (public social profile URLs) are what Daoco researches. `about` is a description in the person's own words, used alone when there is nothing else. Pass what the person gave; do not write `about` for them from a guess.
 - `files` takes text files from the person's own material as a map from path to full contents: brand guidelines, voice or positioning notes, product or audience docs. When the app can read the person's project, offer to send the files that describe the brand, and list which ones before sending. A `SKILL.md` with its `references/` folder is imported as a draft skill a workspace owner or admin publishes in Daoco. A Daoco brand export (from `export_brand`) sets the brand up from the export itself. Daoco cannot read paths on the caller's computer, so send contents, not paths.
 - For a personal brand, `goals` (what they are after, such as clients, speaking, an audience, or brand deals) and `focus` (their niche or the role they are aiming for) shape what Daoco suggests later. Ask once; they are optional.
+
+When the schema offers them, `create_brand` and `review_brand_setup` accept optional `websiteCategory` and `websiteGoal`. Use a stated site type and ongoing priority, such as a publication seeking subscribers or a store seeking sales. Traffic means organic visits and clicks means search clicks. Omit unknown preferences and continue setup without asking for a target. Keep the personal brand’s `goals` separate. For later changes, use [website preferences](../daoco-website-improvements/SKILL.md). A one-off campaign goal does not change the site’s ongoing priority.
 
 Tell the person before calling that the brand uses an assistant slot and counts toward the workspace's brand limit. A person who administers no workspace gets their own on the free Starter trial, with no card. If they administer several, the call returns their names and `workspaceId`s and creates nothing; ask which and call again with `workspaceId`. Use a `clientRequestId` so a retried call returns the same brand instead of creating a second one.
 
@@ -49,4 +51,4 @@ After the profile, ask which accounts the person wants Daoco to post to or read 
 
 `get_brand_context` reports `setup` while the brand is being set up: `researching`, `review`, `research_failed`, `writing`, or `needs_review` with a link to finish in Daoco. Report that state instead of starting work against a half-written brand.
 
-When setup finishes, `get_brand_context` and `get_brand_status` may list `firstWork`: up to three suggested first pieces of work, such as a point-of-view post or a bio kit. Offer them in plain words and let the person choose. Run the chosen one with `run_workflow` (its command and subject) where that tool is listed, or pass its request to `start_work` as given, and follow it with the shared workflow. Starting it uses workspace tokens.
+When setup finishes, `get_brand_context` and `get_brand_status` may list `firstWork`: up to three suggested first pieces of work, such as a point-of-view post or a bio kit. Offer them in plain words and let the person choose. Run the chosen one with `run_workflow` (its command and subject) where that tool is listed, or pass its request to `start_work` as given, and follow it with the shared workflow. Starting it uses workspace credits.

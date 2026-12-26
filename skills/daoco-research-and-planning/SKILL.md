@@ -9,7 +9,7 @@ Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for selection, exe
 
 ## Start from what Daoco already knows
 
-These reads use no workspace tokens; answer from them before starting paid work.
+These reads use no workspace credits; answer from them before starting paid work.
 
 - `get_results`: the brand's recent published posts by account, who made each, and, once a post has been out three days, its views, interactions, engagement rate, and a verdict against the account's usual (`above`, `usual`, `below`, or `unknown`). `channelId` keeps one account; `ideaId` reads the posts made from one idea.
 - `get_brief` with a `channel`: the What's working lines for that channel, each marked measured (from the brand's own results), untested, or the person's own.

@@ -11,12 +11,12 @@ Daoco holds the brand's connections to apps such as Shopify, HubSpot, Notion, Go
 
 ## 1. Channel tools: quick typed reads
 
-These read with no thread, no model, and no workspace tokens, on every client.
+These read with no thread, no model, and no workspace credits, on every client.
 
 - `list_connections`: the brand's connected apps by channel (commerce, creative, website), each with its `appId`, whether it is read-only or needs attention, and the channel tools that read it.
 - `find_assets`: the brand's own Daoco library of images and videos (the default), searchable by name and description; with a Google Drive or Canva `appId`, the files or designs there.
 - `find_store_records`: products in the brand's Shopify store, or one by `id` with its variants and description.
-- `find_pages`: the store site's pages or blog posts, or one by `id` with its body.
+- `find_pages`: the brand’s Daoco pages, including drafts, by default. Use the store’s `appId` for store pages or blog posts.
 - `get_site_report`: Search Console clicks, impressions, click-through rate, and position for a date range, as totals or by day, page, query, country, or device. Without `accountId`, it lists the sites to choose from when there are several.
 
 Results page with `cursor`. Ask only for what the request needs and show only what answers it; these apps can hold private data.
@@ -34,9 +34,11 @@ Make a change only when the person asked for that change, and say what it will c
 
 `get_app_call` reads a call's status and result; `waitSeconds` returns on a change. An approved call does not run if the connection was turned off, made stricter, or reconnected to another account first; report that as not run. `cancel_app_call` withdraws a call still waiting for approval. A call that ran cannot be undone here.
 
+For several independent changes, submit each requested call once. Refresh pending calls with `get_app_call` and share each distinct `approvalUrl` once. Reviews groups pending changes by assignee. One row can contain several decisions, and a bulk action covers only the selected row. Track each call separately, even when calls share a link. After a decision, check the result before reporting success. If a follow-up gets a new review link, share the current link and keep CRM names and decision options out of shared channels. If the result is `unconfirmed`, check the destination before considering another write. If a contact needs a newly created company ID, wait for the company creation to succeed and use its returned ID. A review link or an approval alone does not establish that the record exists.
+
 ## 3. A question across apps
 
-When the person wants analysis, writing, or several steps across sources, send it through `start_work` and let Daoco read the apps itself. Where `start_work` takes `mode`, `mode: "apps"` answers a question about the connected apps' data as Markdown tables, with only Daoco's connected-apps specialist; it uses workspace tokens.
+When the person wants analysis, writing, or several steps across sources, send it through `start_work` and let Daoco read the apps itself. Where `start_work` takes `mode`, `mode: "apps"` answers a question about the connected apps' data as Markdown tables, with only Daoco's connected-apps specialist; it uses workspace credits.
 
 ## Missing or broken connections
 

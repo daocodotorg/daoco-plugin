@@ -2,18 +2,16 @@
 
 Marketing for personal and business brands, connected to [Daoco](https://daoco.org).
 
-Use your brand's voice, knowledge, and connected tools to create posts, website
-content, images, and campaigns. Publish and schedule posts to your connected
-accounts, use your other connected apps, set up recurring work, fix what Daoco
-found on your website, and pick up work already underway in Daoco.
+Daoco uses your brand’s voice, sources, and past results to research, draft,
+and schedule marketing work. You can prioritize website improvements for
+your growth goal, review event plans, save references in notebooks, and
+see where AI answers mention or recommend your brand.
 
-No Daoco account is needed to start: signing in from the app creates one, and
-the app can set up a personal or business brand from a website, public profiles,
-a description, or files in your project. Work runs asynchronously and uses
-workspace tokens. Each app working in a brand uses an assistant slot in that
-workspace. The app never approves anything: your brand's approval settings
-decide whether publishing and changes in connected apps wait for a person, who
-decides in Daoco or from their personal assistant through returned links.
+Sign in to create an account or use an existing one. Start a brand from a
+website, public profiles, a description, or project files. The app uses one
+assistant slot per workspace where it makes changes. Its first brand read
+can also claim a slot when the app has none. Marketing work runs in
+Daoco and uses workspace credits. Direct reads are free.
 
 ## Installation
 
@@ -38,13 +36,19 @@ password, access token, or verification code into chat.
 ## What it includes
 
 - MCP server `daoco` at `https://backend.daoco.org/mcp` (streamable HTTP).
-  Tools marked * are not offered to ChatGPT; there, a typed `/command` is read
-  as words, so workflows are asked for in plain words.
+  Tools marked with an asterisk are unavailable in ChatGPT. Describe
+  workflows in plain language there.
   - Brands: `list_brands`, `use_brand`, `create_brand`, `review_brand_setup`,
     `get_brand_context`, `get_brand_status`, `get_brief`, `get_brand_visuals`,
     `list_brand_documents`, `get_brand_document`, `create_brand_document`,
     `update_brand_document`, `request_document_level`, `search_brand`,
     `export_brand`, `pull_brand`*, `push_brand`*.
+  - Notebooks: `list_notebooks`, `read_notebook`, `create_notebook`,
+    `add_notebook_entries`, `update_notebook_entry`, `remove_notebook_entry`,
+    `archive_notebook`, `move_document_to_notebook`.
+  - Starter kits: `list_kits`, `get_kit`, `install_kit`*, `uninstall_kit`*.
+  - Saved content and events: `list_email_drafts`, `get_email_draft`,
+    `list_company_posts`, `list_share_pages`, `list_events`, `get_event`.
   - Skills: `list_skills`, `create_skill`, `get_skill`*, `import_skill`*.
   - Work: `list_work`, `upload_file`, `start_work`, `run_workflow`*,
     `list_workflows`*, `continue_work`, `get_work_status`, `read_work`,
@@ -55,12 +59,18 @@ password, access token, or verification code into chat.
   - Connected apps: `list_connections`, `find_assets`, `find_store_records`,
     `find_pages`, `get_site_report`, `list_apps`*, `call_app_tool`*,
     `get_app_call`*, `cancel_app_call`*.
-  - Website and ideas: `list_improvements`, `get_improvement`,
+  - Website and ideas: `get_visibility_report`, `set_owned_sites`,
+    `set_website_preferences`,
+    `list_improvements`, `get_improvement`,
     `update_improvement`, `list_content_ideas`, `add_content_ideas`,
     `record_learning`.
   - Memory, agents, and automations: `remember`, `forget`, `post_note`,
     `read_notes`, `set_app_name`, `list_automations`, `create_automation`,
     `update_automation`, `delete_automation`.
+- `daoco-notebooks` collects sources, examples, and observations separately
+  from brand guidance.
+- `daoco-starter-kits` explains roles and setup, previews changes where
+  supported, and links to the Kits page in ChatGPT.
 - `daoco-marketing`: the shared workflow. What each client offers, brand
   selection, where the brand stands, starting and following work, files,
   results, and approvals.
@@ -103,6 +113,13 @@ submit it to grok-bot.directory.
 
 ## Example requests
 
+- "What type of site does Daoco detect, and which goal is active?"
+- "Prioritize qualified leads for my website and leave the site type alone."
+- "Show me the highest-priority fixes from my last audit."
+- "Find the sources we saved about customer onboarding and quote the originals."
+- "Which starter kits fit our team, and what would they run each week?"
+- "Show me the promotion timeline for our next event."
+- "Which questions led AI assistants to recommend competitors instead of us?"
 - "Set up my personal brand in Daoco from my LinkedIn profile."
 - "Use my personal brand in Daoco to draft a LinkedIn post from these notes."
 - "Create three product launch images for my business in Daoco in the style of this reference image."
@@ -120,8 +137,8 @@ submit it to grok-bot.directory.
 The plugin never approves anything. Publishing, scheduling, and changes in
 connected apps follow the brand's approval settings in Daoco, and a person
 decides any approval there or from their personal assistant. `start_work`,
-`run_workflow`, `continue_work`, and automation runs use the workspace's Daoco
-tokens; reads, posting, notes, and connected-app calls do not.
+`run_workflow`, `continue_work`, `create_skill`, and automation runs use the workspace's Daoco
+credits; reads, posting, notes, and connected-app calls do not.
 
 ## Authentication
 
@@ -138,6 +155,14 @@ Network endpoints:
 - `https://auth.daoco.org`: sign-in and token issuance
 
 Documentation: https://docs.daoco.org/connections/ai-apps
+
+## Release checks
+
+With the Daoco source checkout and its dependencies available, run
+`bun scripts/check-tool-catalog.mjs /path/to/daoco` against the release
+branch. It checks the tool inventory, ChatGPT exclusions and skill coverage.
+Then run `scripts/build-chatgpt-zip.sh` to validate the manifests and package
+the ChatGPT upload. The archive stays local in `dist/`.
 
 ## License
 

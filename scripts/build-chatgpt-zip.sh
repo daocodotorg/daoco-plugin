@@ -15,14 +15,30 @@ const path = require("path");
 const manifest = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const fail = (message) => { console.error(`build-chatgpt-zip: ${message}`); process.exit(1); };
 if (manifest.interface?.screenshots) fail("remove interface.screenshots: the ChatGPT upload rejects it");
+const subtitle = manifest.interface?.shortDescription;
+if (typeof subtitle !== "string" || !subtitle.trim() || subtitle.length > 30) {
+  fail("interface.shortDescription must be 1 to 30 characters");
+}
 for (const key of ["logo", "composerIcon"]) {
   const file = manifest.interface?.[key];
   if (!file || !fs.existsSync(file)) fail(`interface.${key} (${file}) is missing`);
 }
-const versions = [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".grok-plugin/plugin.json"]
-  .map((file) => [file, JSON.parse(fs.readFileSync(file, "utf8")).version]);
-for (const [file, v] of versions) if (v !== manifest.version) fail(`${file} is ${v}, ${process.argv[2]} is ${manifest.version}`);
+const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
+for (const file of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".grok-plugin/plugin.json", ".claude-plugin/marketplace.json"]) {
+  const data = read(file);
+  const plugin = data.plugins ? data.plugins.find(p => p.name === manifest.name) : data;
+  for (const key of ["name", "version", "description"]) {
+    if (plugin?.[key] !== manifest[key]) fail(`${file} disagrees with ${process.argv[2]} on ${key}`);
+  }
+}
+for (const [plugin, config] of [[manifest, "./.mcp.json"], [read(".cursor-plugin/plugin.json"), "./mcp.json"]]) {
+  if (plugin.skills !== "./skills/" || plugin.mcpServers !== config) fail(`check skills and MCP paths for ${config}`);
+  if (read(config).mcpServers?.daoco?.url !== "https://backend.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
+}
+const router = fs.readFileSync("skills/daoco-marketing/SKILL.md", "utf8");
 for (const dir of fs.readdirSync("skills")) {
+  if (dir === ".DS_Store") continue;
+  if (dir !== "daoco-marketing" && !router.includes("`" + dir + "`")) fail(`missing ${dir} in daoco-marketing`);
   const file = path.join("skills", dir, "SKILL.md");
   const text = fs.readFileSync(file, "utf8");
   const front = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(text);
@@ -37,6 +53,9 @@ JS
 
 mkdir -p dist
 out="dist/daoco-chatgpt-$version.zip"
-rm -f "$out"
-zip -qr "$out" .codex-plugin .mcp.json skills assets README.md LICENSE -x '*.DS_Store'
+tmp=$(mktemp -d dist/.chatgpt.XXXXXX)
+trap 'rm -f "$tmp/upload.zip"; rmdir "$tmp"' EXIT
+COPYFILE_DISABLE=1 zip -qX "$tmp/upload.zip" "$manifest" .mcp.json skills/*/SKILL.md assets/logo.svg assets/logo.png README.md LICENSE
+unzip -tq "$tmp/upload.zip"
+mv "$tmp/upload.zip" "$out"
 echo "$out"

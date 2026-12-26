@@ -1,6 +1,6 @@
 ---
 name: daoco-content-and-creative
-description: Ask Daoco to create or revise social posts, website pages, emails, images, video, or campaign content for a personal or business brand.
+description: Ask Daoco to create or revise social posts, website pages, emails, images, video, or campaign content, or find saved emails, newsletters, company posts, share links, events and promotion plans for a personal or business brand.
 ---
 
 # Create content with Daoco
@@ -10,6 +10,13 @@ Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for selection, exe
 Carry the person's goal, audience, channel, deliverable, source material, and constraints into the request. Ask only for missing details that would change the work. Let Daoco use its saved brand knowledge and connected sources instead of making the person repeat them. Keep requested quantities and formats; a single post is not permission to launch a campaign.
 
 When the person has the exact post text and only wants it saved or posted, use `daoco-social-posting` instead of a paid run. When this app writes the copy itself, call `get_brief` for the task and channel first and write from it.
+
+## Find existing work before starting a run
+
+- For a newsletter or saved email, use `list_email_drafts` and `get_email_draft` with its `draftId`. Pass `nextOffset` as `offset` with the same revision for more text. A planned day does not establish scheduling or delivery. These reads cover Daoco drafts only.
+- In a linked personal brand, `list_company_posts` shows offers and draft status. The person chooses whether to write their version or decline in Company posts.
+- Use `list_share_pages` for design and report links, expiry, views and PDF downloads. Only `url` is public. Check status before sharing and keep private dashboard links private.
+- For event promotion, use `list_events` (upcoming by default, or `when: "past"`). Follow `nextCursor` even on an empty page. Read `get_event` with `eventId` for the agenda, timeline and omitted steps. Preserve local dates, time zone and all-day events. Flag missing registration or venue details. Check `planConfirmed` before describing a plan as confirmed. Only a person can confirm it in Daoco. A plan alone says nothing about what has shipped.
 
 ## Ask Daoco to make it
 

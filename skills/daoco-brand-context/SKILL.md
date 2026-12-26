@@ -5,7 +5,7 @@ description: Read and apply a personal or business brand's saved voice, audience
 
 # Use brand context
 
-Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selection and tool boundaries. These reads use no workspace tokens.
+Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selection and tool boundaries. These reads use no workspace credits.
 
 ## Read the brand
 
@@ -15,6 +15,8 @@ Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selectio
 - `list_brand_documents`: the brand's documents and shared files. `search_brand` finds passages in them or in brand images, and reads a document's full text by `documentId`.
 
 If `get_brand_context` reports `setup`, the brand is still being set up; follow `daoco-brand-setup` instead of treating its context as complete.
+
+For collected sources, quotes, examples and observations, use [notebooks](../daoco-notebooks/SKILL.md). Keep them separate from the guidance writers automatically use.
 
 ## Apply it
 
@@ -26,7 +28,7 @@ Reading and advising here does not need a paid Daoco run.
 
 ## Change the brand's documents
 
-When the person asks for a specific change to a document, make it directly; these writes use no thread and no workspace tokens. For a broader rewrite of the brand (its voice, positioning, or several documents at once), delegate through `start_work` instead: Daoco proposes brand changes for review in Daoco, and a proposal is not a saved change.
+When the person asks for a specific change to a document, make it directly; these writes use no thread and no workspace credits. For a broader rewrite of the brand (its voice, positioning, or several documents at once), delegate through `start_work` instead: Daoco proposes brand changes for review in Daoco, and a proposal is not a saved change.
 
 - `get_brand_document` with a `documentId` from `list_brand_documents`: the full stored text, its `version`, its `sections` with their ids, its `editLevel` and any `sectionEditLevels`, a `pendingSuggestion`, and `levelRequests`.
 - `update_brand_document` with that `version` as `baseVersion`, and either `content` (the whole new text) or `changes` by section (an id for a document Daoco keeps, a heading for one of the brand's own; each replaces, appends to, or removes a section). A part at **live** applies at once, a part at **ask** waits as a suggestion for a person to apply (`reviewUrl`), and a part at **locked** is not changed. Report `status` as it came back: `suggested` is not a saved change, and `stale` means the document changed since you read it, so read it again. Lines a person wrote stay. What's working (record it with `record_learning`) and the Visual identity cannot be changed here.
