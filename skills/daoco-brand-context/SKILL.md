@@ -5,16 +5,18 @@ description: Read and apply a personal or business brand's saved voice, audience
 
 # Use brand context
 
-Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selection and tool boundaries. These reads use no workspace tokens.
+Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selection and tool boundaries. These reads use no workspace credits.
 
 ## Read the brand
 
-- `get_brand_context`: who the brand is: identity, summary, voice and tone, audience, positioning, colors, and typography. Its `sections` and `task` arguments are deprecated; use the reads below.
-- `get_brief` with a `task` (the piece of work in a sentence) and optionally a `channel`: everything that applies to that work, in the order a writer weighs it. `rules` are the person's standing instructions and preferences, `voice` is the brand's learned voice, `whatsWorking` is what the brand's results show for that channel, and it adds the visual style, colors, logo, and matching passages. Where a rule and a What's working line disagree, the rule wins. Call it before writing anything for the brand.
+- `get_brand_context`: who the brand is: identity, summary, voice and tone, audience, positioning, colors, and typography. Use the reads below for more.
+- `get_brief` with a `task` (the piece of work in a sentence) and optionally a `channel`: everything that applies to that work, in the order a writer weighs it. `rules` are the person's standing instructions and preferences, `facts` are what the brand's documents settle (what it never says, required wording, claims that still need proof, products and prices, audience, what it can say), `voice` is the brand's learned voice, `whatsWorking` is what the brand's results show for that channel, and it adds the visual style, colors, logo, and matching passages. Where a rule and a What's working line disagree, the rule wins. Call it before writing anything for the brand. If the brief names rules it left out, read them before writing. If it names omitted product terms, read that document before quoting a price and include every condition. Never use a claim marked as needing proof. If prices disagree, ask the person.
 - `get_brand_visuals`: the full visual identity, including the Daoco Looks and their example images.
 - `list_brand_documents`: the brand's documents and shared files. `search_brand` finds passages in them or in brand images, and reads a document's full text by `documentId`.
 
 If `get_brand_context` reports `setup`, the brand is still being set up; follow `daoco-brand-setup` instead of treating its context as complete.
+
+For collected sources, quotes, examples and observations, use [notebooks](../daoco-notebooks/SKILL.md). Keep them separate from the guidance writers automatically use.
 
 ## Apply it
 
@@ -26,7 +28,7 @@ Reading and advising here does not need a paid Daoco run.
 
 ## Change the brand's documents
 
-When the person asks for a specific change to a document, make it directly; these writes use no thread and no workspace tokens. For a broader rewrite of the brand (its voice, positioning, or several documents at once), delegate through `start_work` instead: Daoco proposes brand changes for review in Daoco, and a proposal is not a saved change.
+When the person asks for a specific change to a document, make it directly; these writes use no thread and no workspace credits. For a broader rewrite of the brand (its voice, positioning, or several documents at once), delegate through `start_work` instead: Daoco proposes brand changes for review in Daoco, and a proposal is not a saved change.
 
 - `get_brand_document` with a `documentId` from `list_brand_documents`: the full stored text, its `version`, its `sections` with their ids, its `editLevel` and any `sectionEditLevels`, a `pendingSuggestion`, and `levelRequests`.
 - `update_brand_document` with that `version` as `baseVersion`, and either `content` (the whole new text) or `changes` by section (an id for a document Daoco keeps, a heading for one of the brand's own; each replaces, appends to, or removes a section). A part at **live** applies at once, a part at **ask** waits as a suggestion for a person to apply (`reviewUrl`), and a part at **locked** is not changed. Report `status` as it came back: `suggested` is not a saved change, and `stale` means the document changed since you read it, so read it again. Lines a person wrote stay. What's working (record it with `record_learning`) and the Visual identity cannot be changed here.

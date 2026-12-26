@@ -45,4 +45,4 @@ A post's results settle three days after it goes out. `get_results` gives each p
 
 ## Schedules
 
-Run each agent on one scheduler: the host's own schedules, or Daoco automations (`daoco-automations`), not both, or the work runs twice. Daoco refuses an automation that repeats another one's work in the brand (`already_running`). Keep runs as infrequent as the cadence needs; every run costs tokens.
+Run each agent on one scheduler: the host's own schedules, or Daoco automations (`daoco-automations`), not both, or the work runs twice. Daoco refuses an automation that repeats another one's work in the brand (`already_running`). Keep runs as infrequent as the cadence needs; every run costs credits.

@@ -7,7 +7,7 @@ description: Set up, change, pause, or delete automations, recurring work Daoco 
 
 Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selection and tool boundaries.
 
-An automation is a request Daoco runs on a schedule or on an event. Each run starts a new brand thread owned by the person, as `start_work` does, and keeps going while the app is closed. Every run uses workspace tokens, and its drafts and approvals follow the brand's approval settings. Say both before creating one.
+An automation is a request Daoco runs on a schedule or on an event. Each run starts a new brand thread owned by the person, as `start_work` does, and keeps going while the app is closed. Every run uses workspace credits, and its drafts and approvals follow the brand's approval settings. Say both before creating one.
 
 ## Check what already runs
 

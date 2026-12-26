@@ -13,7 +13,7 @@ Read [the shared Daoco workflow](../daoco-marketing/SKILL.md) for brand selectio
 
 ## Make a skill in Daoco
 
-`create_skill` starts work in Daoco's Skills specialist, which writes the skill. It uses workspace tokens and runs like `start_work`: keep the `threadId` and follow it with `get_work_status` and `read_work`.
+`create_skill` starts work in Daoco's Skills specialist, which writes the skill. It uses workspace credits and runs like `start_work`: keep the `threadId` and follow it with `get_work_status` and `read_work`.
 
 - With `threadId`, the skill is made from the last finished work in that thread, such as a run the person liked and wants repeated. It is refused when the thread has no finished work.
 - Without `threadId`, it writes a new skill from the person's `instructions` alone. That skill is always saved as a draft.
