@@ -10,7 +10,19 @@ const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8"
 const skills = readdirSync(new URL("../skills/", import.meta.url))
   .filter(name => name.startsWith("daoco-"))
   .map(name => read("skills/" + name + "/SKILL.md")).join("\n");
-const catalog = new Set([...Object.keys(hostedTools), "search_tools", "call_tool"]);
+const { buildMcpCatalog } = await import(resolve(root, "src/server/mcpCatalog.ts"));
+const catalog = new Set(Object.keys(hostedTools));
+const modules = new Map(Object.values(hostedTools).filter(t => t.module).map(t => [t.module, null]));
+const listed = buildMcpCatalog(hostedTools).list(modules, undefined, true);
+assert.equal(listed.nextCursor, undefined, "List all granted tools upfront");
+assert.deepEqual(new Set(listed.tools.map(t => t.name)), catalog);
+for (const tool of listed.tools) {
+  assert.ok(!["search_tools", "call_tool"].includes(tool.name));
+  assert.ok(tool.description?.trim() && tool.inputSchema?.type === "object", tool.name);
+  for (const key of ["readOnlyHint", "destructiveHint", "openWorldHint"]) {
+    assert.equal(typeof tool.annotations?.[key], "boolean", tool.name + "." + key);
+  }
+}
 // Standalone Brain intentionally has no installed modules. Keep hosted-only
 // guidance testable there, and check it against real grants in a hosted build.
 const optional = {
@@ -47,5 +59,5 @@ for (const file of bots) {
   assert.ok(text.includes("https://app.daoco.org/mcp"), file);
   for (const name of mentions(text)) assert.ok(catalog.has(name), file + ": unknown tool " + name);
 }
-console.log("Verified " + (Object.keys(hostedTools).length + 2) + " " +
+console.log("Verified " + listed.tools.length + " " +
   (hosted ? "hosted" : "standalone") + " operations and checked " + bots.length + " Grok bots.");
