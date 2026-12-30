@@ -1,7 +1,7 @@
 {
   "name": "daoco",
-  "version": "1.6.0",
-  "description": "Plan campaigns, draft and schedule posts, and track results with Daoco. Use your brand’s voice, research, and connected accounts across your marketing work.",
+  "version": "2.0.0",
+  "description": "Use Daoco Brand Brain to write from your brand’s Book, work through briefs, request review, and learn from results across your AI tools.",
   "author": {
     "name": "Daoco LLC",
     "email": "support@daoco.org",
@@ -11,19 +11,20 @@
   "repository": "https://github.com/daocodotorg/daoco-plugin",
   "license": "Proprietary",
   "keywords": [
+    "daoco",
+    "brand brain",
     "marketing",
-    "personal brand",
-    "social media",
-    "content",
-    "campaigns",
-    "seo"
+    "brand voice",
+    "briefs",
+    "playbooks",
+    "review"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Daoco",
-    "shortDescription": "Your brand's marketing team",
-    "longDescription": "Daoco brings your brand’s voice, audience, visual identity, and past results into ChatGPT. Start a personal or business brand from a website, public profile, or description, or pick up work your team already started in Daoco.\n\nSee which posts beat your usual engagement, find questions where AI answers recommend competitors, and turn those findings into a content plan. Prioritize website fixes for goals like search clicks, subscriptions, or sales. Save sources in notebooks, review an event’s promotion plan, or ask Daoco to draft posts, newsletters, images, and videos. Save an email or website page you wrote in ChatGPT as a Daoco draft, and check what’s scheduled this week. Follow progress and request revisions in the same thread.\n\nYou can schedule posts to connected accounts and set up recurring work. Marketing runs use workspace credits and can take several minutes. Publishing can happen immediately under your brand’s settings. When a decision is required, a person reviews it in Daoco or through their personal assistant. Connect accounts, install starter kits, and manage billing in Daoco.",
+    "displayName": "Daoco Brand Brain",
+    "shortDescription": "Shared brand guidance for AI",
+    "longDescription": "Connect ChatGPT to your team’s Brand Brain. Ask what your brand can claim, draft a post in its voice, or pick up a brief another teammate queued. The Book supplies facts, goals, and rules. Drafts can cite the entries they used so reviewers can check the source.\n\nFollow a published playbook, request feedback on a draft, or turn a successful conversation into a playbook for your team. Bring back sourced observations and performance results to inform future work.\n\nAvailable actions depend on the brand and permissions you connect. People control review settings and publish playbooks. Live publishing and scheduling require a separate authorized provider.",
     "developerName": "Daoco LLC",
     "category": "Business & Operations",
     "capabilities": [
@@ -35,9 +36,9 @@
     "privacyPolicyURL": "https://daoco.org/privacy",
     "termsOfServiceURL": "https://daoco.org/tos",
     "defaultPrompt": [
-      "Which posts beat my usual engagement last month, and what should I try next?",
-      "Which website fixes should I prioritize for my current growth goal?",
-      "Use my brand voice to draft a LinkedIn post about our next event."
+      "What does our Book say we can claim about this product?",
+      "Draft a LinkedIn post from our next queued brief and request review.",
+      "Turn this conversation into a reusable playbook draft."
     ],
     "brandColor": "#6A5CFE",
     "composerIcon": "./assets/logo.svg",

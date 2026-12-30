@@ -33,12 +33,12 @@ for (const file of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", 
 }
 for (const [plugin, config] of [[manifest, "./.mcp.json"], [read(".cursor-plugin/plugin.json"), "./mcp.json"]]) {
   if (plugin.skills !== "./skills/" || plugin.mcpServers !== config) fail(`check skills and MCP paths for ${config}`);
-  if (read(config).mcpServers?.daoco?.url !== "https://backend.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
+  if (read(config).mcpServers?.daoco?.url !== "https://app.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
 }
-const router = fs.readFileSync("skills/daoco-marketing/SKILL.md", "utf8");
+const router = fs.readFileSync("skills/daoco-brand-brain/SKILL.md", "utf8");
 for (const dir of fs.readdirSync("skills")) {
   if (dir === ".DS_Store") continue;
-  if (dir !== "daoco-marketing" && !router.includes("`" + dir + "`")) fail(`missing ${dir} in daoco-marketing`);
+  if (dir !== "daoco-brand-brain" && !router.includes("`" + dir + "`")) fail(`missing ${dir} in daoco-brand-brain`);
   const file = path.join("skills", dir, "SKILL.md");
   const text = fs.readFileSync(file, "utf8");
   const front = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(text);

@@ -1,7 +1,7 @@
 {
   "name": "daoco",
-  "version": "1.6.0",
-  "description": "Plan campaigns, draft and schedule posts, and track results with Daoco. Use your brand’s voice, research, and connected accounts across your marketing work.",
+  "version": "2.0.0",
+  "description": "Use Daoco Brand Brain to write from your brand’s Book, work through briefs, request review, and learn from results across your AI tools.",
   "author": {
     "name": "Daoco LLC",
     "email": "support@daoco.org",
@@ -12,13 +12,12 @@
   "license": "LicenseRef-Daoco-Proprietary",
   "keywords": [
     "daoco",
+    "brand brain",
     "marketing",
-    "personal brand",
-    "business brand",
-    "social media",
-    "content",
-    "campaigns",
-    "seo"
+    "brand voice",
+    "briefs",
+    "playbooks",
+    "review"
   ],
   "privacyPolicyUrl": "https://daoco.org/privacy"
 }

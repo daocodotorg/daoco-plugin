@@ -1,26 +1,26 @@
-// Run with Bun so the sibling Daoco checkout can load its TypeScript sources.
+// Run with Bun to load the hosted Brand Brain TypeScript catalog.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.argv[2];
-if (!root) throw new Error("Usage: bun scripts/check-tool-catalog.mjs /path/to/daoco");
-const { listMcpToolsForClient, CHATGPT_MCP_TOOL_SURFACE } = await import(
-  resolve(root, "packages/convex/convex/mcpServer/toolCatalog.ts")
-);
+if (!root) throw new Error("Usage: bun scripts/check-tool-catalog.mjs /path/to/brain");
+const { hostedTools } = await import(resolve(root, "src/cloud/agentTools.ts"));
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
-const inventory = read("README.md").split("  - Brands:")[1].split("\n- `daoco-")[0];
-const documented = [...inventory.matchAll(/`([a-z_]+)`(\*)?/g)];
-const names = tools => tools.map(tool => tool.name).sort();
-const full = names(listMcpToolsForClient());
-const chat = names(listMcpToolsForClient(CHATGPT_MCP_TOOL_SURFACE));
-assert.deepEqual(documented.map(m => m[1]).sort(), full, "Check the README tool list");
-assert.deepEqual(documented.filter(m => !m[2]).map(m => m[1]).sort(), chat, "Check the README ChatGPT exclusions");
-
 const skills = readdirSync(new URL("../skills/", import.meta.url))
   .filter(name => name.startsWith("daoco-"))
-  .map(name => read(`skills/${name}/SKILL.md`)).join("\n");
-for (const tool of full) {
-  assert.ok(skills.includes("`" + tool + "`"), `Missing skill guidance for ${tool}`);
+  .map(name => read("skills/" + name + "/SKILL.md")).join("\n");
+const catalog = new Set([...Object.keys(hostedTools), "search_tools", "call_tool"]);
+const mentions = text => [...text.matchAll(/`([a-z][a-z_0-9]*)`/g)]
+  .map(m => m[1])
+  .filter(name => name.includes("_") || catalog.has(name));
+const documented = new Set(mentions(skills));
+assert.deepEqual([...documented].sort(), [...catalog].sort(), "Check skill coverage against hosted tools and discovery");
+const bots = readdirSync(new URL("../grok-bots/", import.meta.url)).filter(file => /^\d+.*\.md$/.test(file));
+assert.equal(bots.length, 8);
+for (const file of bots) {
+  const text = read("grok-bots/" + file);
+  assert.ok(text.includes("https://app.daoco.org/mcp"), file);
+  for (const name of mentions(text)) assert.ok(catalog.has(name), file + ": unknown tool " + name);
 }
-console.log(`Verified ${full.length} tools, including ${chat.length} offered to ChatGPT.`);
+console.log("Verified " + catalog.size + " operations across skills and checked " + bots.length + " Grok bots.");
