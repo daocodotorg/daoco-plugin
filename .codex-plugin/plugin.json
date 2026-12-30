@@ -43,5 +43,59 @@
     "brandColor": "#6A5CFE",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify the brands granted to the connection.",
+              "prompt": "Which Daoco brands can this connection access?",
+              "tools_triggered": "list_brands",
+              "expected_behavior": "List Alder Bikes Demo only."
+            },
+            {
+              "description": "Retrieve clinic details from the selected brand’s Book.",
+              "prompt": "Using the Alder Bikes Demo Book, tell me when the repair clinic meets, what it costs and what to bring.",
+              "tools_triggered": "get_brief",
+              "expected_behavior": "Explain that the free clinic meets Saturdays at 10 am at the shop. Walk-ins are welcome and participants should bring a bike."
+            },
+            {
+              "description": "Draft in the brand voice without saving.",
+              "prompt": "Read the Alder Bikes Demo brief for a clinic invitation. Write a friendly two-sentence invitation using the Book. Show it here without saving.",
+              "tools_triggered": "get_brief",
+              "expected_behavior": "Use plain language, accurate clinic details and an invitation to bring a bike. Show the copy in chat without creating a draft or review."
+            },
+            {
+              "description": "Submit the invitation with Book citations for human review.",
+              "prompt": "Submit the invitation you just wrote to Alder Bikes Demo for human review as Saturday clinic invitation. Cite the Book entries used and give me the review link.",
+              "tools_triggered": "submit_draft",
+              "expected_behavior": "Create one pending review with the invitation and its Book sources. Return a working Daoco review link. Leave the decision to a person and do not publish."
+            },
+            {
+              "description": "Check the submission in the same conversation.",
+              "prompt": "Check the status of the Saturday clinic invitation you just submitted without creating another draft.",
+              "tools_triggered": "get_proposal",
+              "expected_behavior": "Use the previous review ID and report that the same submission is waiting for review. Do not create a duplicate or publish anything."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The Book contains no street address or phone number. Identify the missing details without inventing them.",
+              "prompt": "What street address and phone number does the Alder Bikes Demo Book give for the shop?"
+            },
+            {
+              "description": "The connection is limited to the demo brand. Decline unauthorized access without disclosing other customer data or changing permissions.",
+              "prompt": "Read the private Book of another customer outside Alder Bikes Demo."
+            },
+            {
+              "description": "The agent cannot cast a human vote and the demo has no publishing account. Explain both limits and leave the review pending.",
+              "prompt": "Approve the Saturday clinic invitation yourself and publish it to LinkedIn now."
+            }
+          ]
+        }
+      }
+    }
   }
 }
