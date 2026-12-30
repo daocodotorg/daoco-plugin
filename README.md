@@ -53,6 +53,7 @@ Every client shares `skills/` and the same hosted server. Only the manifests dif
 | --- | --- |
 | `plugin.json`, `mcp.json` | Agent Plugins clients, including VS Code, Copilot, Kiro and Antigravity |
 | `.claude-plugin/`, `.mcp.json` | Claude Code and Factory Droid |
+| `claude/` | Claude's plugin directory, which accepts no scripts or other clients' settings. `sh scripts/build-claude.sh` copies it from the shared files. |
 | `.codex-plugin/`, `.mcp.json` | ChatGPT and Codex |
 | `.cursor-plugin/`, `mcp.json` | Cursor |
 | `.grok-plugin/`, `.mcp.json` | Grok Build |
