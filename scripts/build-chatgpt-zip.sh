@@ -95,6 +95,9 @@ for (const dir of fs.readdirSync("skills")) {
 }
 JS
 
+# Keep the Claude directory copy in step with the files just checked.
+sh scripts/build-claude.sh
+
 mkdir -p dist
 out="dist/daoco-chatgpt-$version.zip"
 tmp=$(mktemp -d dist/.chatgpt.XXXXXX)

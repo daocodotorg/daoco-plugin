@@ -1,0 +1,23 @@
+{
+  "name": "daoco",
+  "version": "2.1.0",
+  "description": "Use Daoco Brand Brain to write from your brand’s Book, work through briefs, request review, and learn from results across your AI tools.",
+  "author": {
+    "name": "Daoco LLC",
+    "email": "support@daoco.org",
+    "url": "https://daoco.org"
+  },
+  "homepage": "https://daoco.org",
+  "repository": "https://github.com/daocodotorg/daoco-plugin",
+  "license": "LicenseRef-Daoco-Proprietary",
+  "keywords": [
+    "daoco",
+    "brand brain",
+    "marketing",
+    "brand voice",
+    "briefs",
+    "playbooks",
+    "review"
+  ],
+  "privacyPolicyUrl": "https://daoco.org/privacy"
+}

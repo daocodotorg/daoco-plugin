@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "daoco": {
+      "type": "http",
+      "url": "https://app.daoco.org/mcp"
+    }
+  }
+}
