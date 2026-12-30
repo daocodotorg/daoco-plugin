@@ -27,9 +27,18 @@ Check that the installed version is 2.x. Marketplace releases can lag behind thi
 5. Ask “Save our launch checklist as a workflow.” [Playbooks](skills/daoco-playbooks/SKILL.md) turn a conversation or completed brief into a reusable draft for a person to publish.
 6. Ask “Record these results and check for new learning tasks.” [Learning](skills/daoco-learning/SKILL.md) keeps observations separate from brand guidance.
 
+## Optional modules
+
+The same plugin works with Brain alone or with connected modules. Ask “Which modules can you use for this brand?” The [module setup skill](skills/daoco-modules/SKILL.md) checks the current connection, the operations available to this agent and any missing inputs. The owner controls access and review settings.
+
+- [Social](skills/daoco-social/SKILL.md) can save a sourced draft or add a destination to an existing review. Try “Prepare a Threads draft from our launch facts and show me the preview before saving.”
+- [Search](skills/daoco-search/SKILL.md) can turn a Search Console row or an answered AI visibility question into a draft task. Try “Use this report to prepare a page improvement task for our highest-impression query.”
+
+All three skills ship in the plugin. They only use operations granted for the selected brand. Without a module the agent can still prepare the copy or task in chat. Saving a module draft leaves the live account or website unchanged.
+
 ## Release checks
 
-Run `bun scripts/check-tool-catalog.mjs /path/to/brain` with the Brand Brain checkout and its dependencies. The check covers hosted operations, MCP discovery and the eight bot templates. Each connection sees only its granted subset.
+Run `bun scripts/check-tool-catalog.mjs /path/to/brain` with the Brand Brain checkout and its dependencies. Run the same command against the assembled hosted checkout to also verify optional tools, module ownership and required inputs. Both checks cover MCP discovery and all eight bot templates. Each connection sees only its granted subset.
 
 Run `sh scripts/build-chatgpt-zip.sh` to validate the shared manifests, MCP configuration, skills and links and build the local upload at `dist/daoco-chatgpt-2.0.0.zip`. Building does not publish to a marketplace.
 

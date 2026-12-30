@@ -20,3 +20,7 @@ Use a fresh `requestId` for each write and reuse it only for an identical retry.
 - `daoco-learning` for evidence, performance and assigned learning.
 
 Do the requested work in this client. Brain supplies context and tracks work. External research, account actions and delivery need separately authorized tools. Report what actually happened, including any remaining human step.
+
+## Optional modules
+
+For a module request or setup check, use `daoco-modules` to verify the selected brand’s access first. Route a granted Social draft or extra destination to `daoco-social` and a granted Search or AI visibility task to `daoco-search`. Keep ordinary writing, research and Brain briefs on the core path. A bundled skill cannot establish a connection or grant access.
