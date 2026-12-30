@@ -35,6 +35,15 @@ for (const [plugin, config] of [[manifest, "./.mcp.json"], [read(".cursor-plugin
   if (plugin.skills !== "./skills/" || plugin.mcpServers !== config) fail(`check skills and MCP paths for ${config}`);
   if (read(config).mcpServers?.daoco?.url !== "https://app.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
 }
+const server = read(manifest.mcpServers).mcpServers.daoco;
+const auth = server.extensions?.["com.openai"]?.auth;
+if (auth?.type !== "oauth" || auth.client?.mode !== "dcr" ||
+    auth.resource !== server.url || !auth.baseScopes?.includes("brain")) {
+  fail("declare Daoco OAuth with dynamic client registration and the brain scope");
+}
+for (const [key, route] of Object.entries({ authorizationUrl: "authorize", tokenUrl: "token", registrationUrl: "register" })) {
+  if (auth[key] !== "https://app.daoco.org/api/mcp/" + route) fail("check OAuth " + key);
+}
 const router = fs.readFileSync("skills/daoco-brand-brain/SKILL.md", "utf8");
 for (const dir of fs.readdirSync("skills")) {
   if (dir === ".DS_Store") continue;

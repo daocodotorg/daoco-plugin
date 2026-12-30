@@ -2,7 +2,24 @@
   "mcpServers": {
     "daoco": {
       "type": "http",
-      "url": "https://app.daoco.org/mcp"
+      "url": "https://app.daoco.org/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.daoco.org/api/mcp/authorize",
+            "tokenUrl": "https://app.daoco.org/api/mcp/token",
+            "registrationUrl": "https://app.daoco.org/api/mcp/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://app.daoco.org/mcp",
+            "baseScopes": [
+              "brain"
+            ]
+          }
+        }
+      }
     }
   }
 }
