@@ -24,7 +24,7 @@ for (const key of ["logo", "composerIcon"]) {
   if (!file || !fs.existsSync(file)) fail(`interface.${key} (${file}) is missing`);
 }
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
-for (const file of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".grok-plugin/plugin.json", ".claude-plugin/marketplace.json"]) {
+for (const file of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".grok-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugin.json", "gemini-extension.json"]) {
   const data = read(file);
   const plugin = data.plugins ? data.plugins.find(p => p.name === manifest.name) : data;
   for (const key of ["name", "version", "description"]) {
@@ -34,6 +34,24 @@ for (const file of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", 
 for (const [plugin, config] of [[manifest, "./.mcp.json"], [read(".cursor-plugin/plugin.json"), "./mcp.json"]]) {
   if (plugin.skills !== "./skills/" || plugin.mcpServers !== config) fail(`check skills and MCP paths for ${config}`);
   if (read(config).mcpServers?.daoco?.url !== "https://app.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
+}
+// The portable package and the clients that read it reject unknown fields, so
+// keep these files to exactly what each published schema allows.
+const endpoint = "https://app.daoco.org/mcp";
+const schema = name => `https://agent-plugins.org/schemas/1.0.0/${name}.schema.json`;
+const portable = read("mcp.json");
+if (read("plugin.json").$schema !== schema("plugin") || portable.$schema !== schema("mcp")) {
+  fail("plugin.json and mcp.json must declare the same Agent Plugins version");
+}
+if (JSON.stringify(portable.mcpServers.daoco) !== JSON.stringify({ type: "streamable-http", url: endpoint })) {
+  fail("mcp.json must hold only the streamable-http type and endpoint");
+}
+if (read("gemini-extension.json").mcpServers?.daoco?.httpUrl !== endpoint) fail("unexpected endpoint in gemini-extension.json");
+const registry = read("server.json");
+if (registry.version !== manifest.version) fail("server.json disagrees on version");
+if (registry.description.length > 100) fail("server.json description is over 100 characters");
+if (registry.remotes?.length !== 1 || registry.remotes[0].type !== "streamable-http" || registry.remotes[0].url !== endpoint) {
+  fail("unexpected remote in server.json");
 }
 const servers = read(manifest.mcpServers).mcpServers;
 const server = servers.daoco;

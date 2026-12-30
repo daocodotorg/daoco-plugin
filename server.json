@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.daoco/brand-brain",
+  "title": "Daoco Brand Brain",
+  "description": "Write from your brand's Book, work through briefs, request review and learn from results.",
+  "version": "2.1.0",
+  "websiteUrl": "https://daoco.org",
+  "repository": {
+    "url": "https://github.com/daocodotorg/daoco-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.daoco.org/mcp"
+    }
+  ]
+}

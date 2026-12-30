@@ -1,6 +1,6 @@
 # Daoco Brand Brain
 
-Use the same brand facts, voice, goals and review process in Claude Code, Cursor, Grok, ChatGPT and Codex. Your AI client does the work. [Daoco Brand Brain](https://app.daoco.org/) keeps the Book, briefs, playbooks, evidence and review history together.
+Use the same brand facts, voice, goals and review process in Claude, Grok, ChatGPT, Codex, Cursor, Copilot and other AI clients. Your AI client does the work. [Daoco Brand Brain](https://app.daoco.org/) keeps the Book, briefs, playbooks, evidence and review history together.
 
 ## Upgrading from 1.x
 
@@ -10,10 +10,19 @@ The old marketing tools for running campaigns, scheduling posts and calling conn
 
 ## Connect
 
+- **Claude on web, desktop and mobile** — add a custom connector with the URL `https://app.daoco.org/mcp`. This adds the tools without the skills.
 - **Claude Code** — add the marketplace with `/plugin marketplace add daocodotorg/daoco-plugin`, then run `/plugin install daoco@daoco`.
 - **Cursor** — install Daoco from the Cursor Marketplace.
-- **Grok Build** — open `/plugin` and select Daoco. The [eight optional bot templates](grok-bots/README.md) cover planning, writing, replies, research and results.
+- **Grok Build** — run `grok plugin install https://github.com/daocodotorg/daoco-plugin --trust`.
+- **Grok on the web and Grok Bot** — add a custom connector with the same URL. The [eight optional bot templates](grok-bots/README.md) cover planning, writing, replies, research and results.
 - **ChatGPT and Codex** — install Daoco from the plugin directory.
+- **GitHub Copilot CLI** — run `copilot plugin marketplace add daocodotorg/daoco-plugin`, then `copilot plugin install daoco@daoco`.
+- **VS Code** — run **Chat: Install Plugin from Source** and enter `https://github.com/daocodotorg/daoco-plugin`.
+- **Google Antigravity** — run `agy plugin install https://github.com/daocodotorg/daoco-plugin`.
+- **Gemini CLI (enterprise licenses)** — run `gemini extensions install https://github.com/daocodotorg/daoco-plugin`.
+- **Kiro** — import a power from `https://github.com/daocodotorg/daoco-plugin`.
+- **Factory Droid** — run `droid plugin marketplace add daocodotorg/daoco-plugin`, then `droid plugin install daoco@daoco`.
+- **Other clients that read [Agent Plugins](https://agent-plugins.org/compatible-clients)** — install from this repository.
 - **Other MCP clients** — add the hosted URL above using Streamable HTTP and OAuth. See [Connect an agent](https://docs.daoco.org/agents/connect).
 
 Check that the installed version is 2.x. Marketplace releases can lag behind this repository. The hosted server handles OAuth at `https://app.daoco.org`. No credentials are bundled. For a self-hosted Brain, configure its own MCP URL and credentials directly in your client. Its permissions and tools can differ.
@@ -36,11 +45,25 @@ The same plugin works with Brain alone or with connected modules. Ask “Which m
 
 All three skills ship in the plugin. They only use operations granted for the selected brand. Without a module the agent can still prepare the copy or task in chat. Saving a module draft leaves the live account or website unchanged.
 
+## Package layout
+
+Every client shares `skills/` and the same hosted server. Only the manifests differ.
+
+| Files | Read by |
+| --- | --- |
+| `plugin.json`, `mcp.json` | Agent Plugins clients, including VS Code, Copilot, Kiro and Antigravity |
+| `.claude-plugin/`, `.mcp.json` | Claude Code and Factory Droid |
+| `.codex-plugin/`, `.mcp.json` | ChatGPT and Codex |
+| `.cursor-plugin/`, `mcp.json` | Cursor |
+| `.grok-plugin/`, `.mcp.json` | Grok Build |
+| `gemini-extension.json` | Gemini CLI |
+| `server.json` | The MCP Registry |
+
 ## Release checks
 
 Run `bun scripts/check-tool-catalog.mjs /path/to/brain` with the Brand Brain checkout and its dependencies. Run the same command against the assembled hosted checkout to also verify optional tools, module ownership and required inputs. Both checks cover MCP discovery and all eight bot templates. Each connection sees only its granted subset.
 
-Run `sh scripts/build-chatgpt-zip.sh` to validate the shared manifests, MCP configuration, skills and links and build the local upload at `dist/daoco-chatgpt-2.0.0.zip`. Building does not publish to a marketplace.
+Run `sh scripts/build-chatgpt-zip.sh` to validate the shared manifests, MCP configuration, skills and links and build the local upload at `dist/daoco-chatgpt-2.1.0.zip`. Building does not publish to a marketplace.
 
 ## License
 
