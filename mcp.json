@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "daoco": {
-      "url": "https://backend.daoco.org/mcp"
+      "url": "https://app.daoco.org/mcp"
     }
   }
 }

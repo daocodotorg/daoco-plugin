@@ -33,12 +33,38 @@ for (const file of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", 
 }
 for (const [plugin, config] of [[manifest, "./.mcp.json"], [read(".cursor-plugin/plugin.json"), "./mcp.json"]]) {
   if (plugin.skills !== "./skills/" || plugin.mcpServers !== config) fail(`check skills and MCP paths for ${config}`);
-  if (read(config).mcpServers?.daoco?.url !== "https://backend.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
+  if (read(config).mcpServers?.daoco?.url !== "https://app.daoco.org/mcp") fail(`unexpected endpoint in ${config}`);
 }
-const router = fs.readFileSync("skills/daoco-marketing/SKILL.md", "utf8");
+const servers = read(manifest.mcpServers).mcpServers;
+const server = servers.daoco;
+const cases = manifest.extensions?.["com.openai"]?.review?.test_cases;
+if (Object.keys(servers).length !== 1 || server.extensions?.["com.openai"]?.review?.test_cases) {
+  fail("plugin-level review cases require one server without its own cases");
+}
+for (const [kind, count] of [["positive", 5], ["negative", 3]]) {
+  const rows = cases?.[kind];
+  if (!Array.isArray(rows) || rows.length !== count) fail("expected " + count + " " + kind + " cases");
+  const fields = ["description", "prompt"];
+  if (kind === "positive") fields.push("tools_triggered", "expected_behavior");
+  rows.forEach((row, index) => {
+    for (const field of fields) {
+      if (typeof row?.[field] !== "string" || !row[field].trim()) fail(kind + " case " + (index + 1) + " missing " + field);
+    }
+    if (row.description.length > 4000) fail(kind + " case description exceeds 4000 characters");
+  });
+}
+const auth = server.extensions?.["com.openai"]?.auth;
+if (auth?.type !== "oauth" || auth.client?.mode !== "dcr" ||
+    auth.resource !== server.url || !auth.baseScopes?.includes("brain")) {
+  fail("declare Daoco OAuth with dynamic client registration and the brain scope");
+}
+for (const [key, route] of Object.entries({ authorizationUrl: "authorize", tokenUrl: "token", registrationUrl: "register" })) {
+  if (auth[key] !== "https://app.daoco.org/api/mcp/" + route) fail("check OAuth " + key);
+}
+const router = fs.readFileSync("skills/daoco-brand-brain/SKILL.md", "utf8");
 for (const dir of fs.readdirSync("skills")) {
   if (dir === ".DS_Store") continue;
-  if (dir !== "daoco-marketing" && !router.includes("`" + dir + "`")) fail(`missing ${dir} in daoco-marketing`);
+  if (dir !== "daoco-brand-brain" && !router.includes("`" + dir + "`")) fail(`missing ${dir} in daoco-brand-brain`);
   const file = path.join("skills", dir, "SKILL.md");
   const text = fs.readFileSync(file, "utf8");
   const front = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(text);

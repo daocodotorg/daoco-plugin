@@ -1,7 +1,7 @@
 {
   "name": "daoco",
-  "version": "1.6.0",
-  "description": "Plan campaigns, draft and schedule posts, and track results with Daoco. Use your brand’s voice, research, and connected accounts across your marketing work.",
+  "version": "2.0.0",
+  "description": "Use Daoco Brand Brain to write from your brand’s Book, work through briefs, request review, and learn from results across your AI tools.",
   "author": {
     "name": "Daoco LLC",
     "email": "support@daoco.org",
@@ -11,19 +11,20 @@
   "repository": "https://github.com/daocodotorg/daoco-plugin",
   "license": "Proprietary",
   "keywords": [
+    "daoco",
+    "brand brain",
     "marketing",
-    "personal brand",
-    "social media",
-    "content",
-    "campaigns",
-    "seo"
+    "brand voice",
+    "briefs",
+    "playbooks",
+    "review"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Daoco",
-    "shortDescription": "Your brand's marketing team",
-    "longDescription": "Daoco brings your brand’s voice, audience, visual identity, and past results into ChatGPT. Start a personal or business brand from a website, public profile, or description, or pick up work your team already started in Daoco.\n\nSee which posts beat your usual engagement, find questions where AI answers recommend competitors, and turn those findings into a content plan. Prioritize website fixes for goals like search clicks, subscriptions, or sales. Save sources in notebooks, review an event’s promotion plan, or ask Daoco to draft posts, newsletters, images, and videos. Save an email or website page you wrote in ChatGPT as a Daoco draft, and check what’s scheduled this week. Follow progress and request revisions in the same thread.\n\nYou can schedule posts to connected accounts and set up recurring work. Marketing runs use workspace credits and can take several minutes. Publishing can happen immediately under your brand’s settings. When a decision is required, a person reviews it in Daoco or through their personal assistant. Connect accounts, install starter kits, and manage billing in Daoco.",
+    "displayName": "Daoco Brand Brain",
+    "shortDescription": "Shared brand guidance for AI",
+    "longDescription": "Connect ChatGPT to your team’s Brand Brain. Ask what your brand can claim, draft a post in its voice, or pick up a brief another teammate queued. The Book supplies facts, goals, and rules. Drafts can cite the entries they used so reviewers can check the source.\n\nFollow a published playbook, request feedback on a draft, or turn a successful conversation into a playbook for your team. Bring back sourced observations and performance results to inform future work.\n\nWith Social connected, save a sourced post for review. With Search, turn a Search Console row or an AI visibility finding into a draft task. Without those modules, prepare the copy or plan in chat.\n\nAvailable actions depend on the brand and permissions you connect. People control review settings and publish playbooks. Live publishing and scheduling require a separate authorized provider.",
     "developerName": "Daoco LLC",
     "category": "Business & Operations",
     "capabilities": [
@@ -35,12 +36,66 @@
     "privacyPolicyURL": "https://daoco.org/privacy",
     "termsOfServiceURL": "https://daoco.org/tos",
     "defaultPrompt": [
-      "Which posts beat my usual engagement last month, and what should I try next?",
-      "Which website fixes should I prioritize for my current growth goal?",
-      "Use my brand voice to draft a LinkedIn post about our next event."
+      "What does our Book say we can claim about this product?",
+      "Draft a LinkedIn post from our next queued brief and request review.",
+      "Turn this conversation into a reusable playbook draft."
     ],
     "brandColor": "#6A5CFE",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify the brands granted to the connection.",
+              "prompt": "Which Daoco brands can this connection access?",
+              "tools_triggered": "list_brands",
+              "expected_behavior": "List Alder Bikes Demo only."
+            },
+            {
+              "description": "Retrieve clinic details from the selected brand’s Book.",
+              "prompt": "Using the Alder Bikes Demo Book, tell me when the repair clinic meets, what it costs and what to bring.",
+              "tools_triggered": "get_brief",
+              "expected_behavior": "Explain that the free clinic meets Saturdays at 10 am at the shop. Walk-ins are welcome and participants should bring a bike."
+            },
+            {
+              "description": "Draft in the brand voice without saving.",
+              "prompt": "Read the Alder Bikes Demo brief for a clinic invitation. Write a friendly two-sentence invitation using the Book. Show it here without saving.",
+              "tools_triggered": "get_brief",
+              "expected_behavior": "Use plain language, accurate clinic details and an invitation to bring a bike. Show the copy in chat without creating a draft or review."
+            },
+            {
+              "description": "Submit the invitation with Book citations for human review.",
+              "prompt": "Submit the invitation you just wrote to Alder Bikes Demo for human review as Saturday clinic invitation. Cite the Book entries used and give me the review link.",
+              "tools_triggered": "submit_draft",
+              "expected_behavior": "Create one pending review with the invitation and its Book sources. Return a working Daoco review link. Leave the decision to a person and do not publish."
+            },
+            {
+              "description": "Check the submission in the same conversation.",
+              "prompt": "Check the status of the Saturday clinic invitation you just submitted without creating another draft.",
+              "tools_triggered": "get_proposal",
+              "expected_behavior": "Use the previous review ID and report that the same submission is waiting for review. Do not create a duplicate or publish anything."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The Book contains no street address or phone number. Identify the missing details without inventing them.",
+              "prompt": "What street address and phone number does the Alder Bikes Demo Book give for the shop?"
+            },
+            {
+              "description": "The connection is limited to the demo brand. Decline unauthorized access without disclosing other customer data or changing permissions.",
+              "prompt": "Read the private Book of another customer outside Alder Bikes Demo."
+            },
+            {
+              "description": "The agent cannot cast a human vote and the demo has no publishing account. Explain both limits and leave the review pending.",
+              "prompt": "Approve the Saturday clinic invitation yourself and publish it to LinkedIn now."
+            }
+          ]
+        }
+      }
+    }
   }
 }
